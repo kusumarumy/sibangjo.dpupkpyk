@@ -2584,7 +2584,8 @@
                 if (b.dataset.act === 'near') { const r = state.records[+b.dataset.rid]; if (r) focusRecord(r); }
             });
             function match(r) {
-                const izin = izinCat(r.izin);
+                const izin = izinCat(r.p.izin);
+            
                 return (!F.fungsi.size || F.fungsi.has(r.fungsi)) &&
                     (!F.kem.size || F.kem.has(r.kem)) &&
                     (!F.kel.size || F.kel.has(r.kel)) &&
@@ -2719,33 +2720,41 @@
                 );
                 msKel = MultiSelect($('#msKel'), { allText: 'Semua Kelurahan', onChange: s => { F.kel = s; applyFilters(); } });
                 msKel.setOptions(kelOptions());
-                const ic = countBy(recs, 'izin');
-                msIzin = MultiSelect($('#msIzin'), {
-                    allText: 'Semua Status',
-                    onChange: s => {
-                        console.log('=== FILTER IZIN ===');
-                        console.log('Dipilih:', [...s]);
-                        console.log(
-                            'Status data:',
-                            [...new Set(state.records.map(r => izinCat(r.izin)))]
-                        );
-                        F.izin = s;
-                        applyFilters();
-                        console.log(
-                            'Jumlah terlihat:',
-                            state.visible.length,
-                            '/',
-                            state.records.length
-                        );
-                        console.log(
-                            'Jumlah Tidak Ada Data:',
+            const IZIN_OPTIONS = [
+                { value: 'Belum Berizin', label: 'Tidak Berizin', color: '#E53935' },
+                { value: 'Berizin', label: 'Berizin', color: '#1E9E4A' },
+                { value: 'Tidak Ada Data', label: 'Tidak Ada Data', color: '#9E9E9E' }
+            ];
+            const ic = countBy(
+                recs.map(r => ({
+                    ...r,
+                    izin: izinCat(r.izin)
+                })),
+                'izin'
+            );
+            msIzin = MultiSelect($('#msIzin'), {
+                allText: 'Semua Status',
+                onChange: s => {
+                    F.izin = s;
+                    applyFilters();
+                    console.log('Filter status izin:', [...s]);
+                    console.log(
+                        'Jumlah berdasarkan status:',
+                        Object.fromEntries(IZIN_OPTIONS.map(o => [
+                            o.value,
                             state.records.filter(
-                                r => izinCat(r.izin) === 'Tidak Ada Data'
+                                r => izinCat(r.p.izin) === o.value
                             ).length
-                        );
-                    }
-                });
-                msIzin.setOptions([...ic.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ value: k, label: k, count: n, color: colorIzin(k) })));
+                        ]))
+                    );
+                }
+            });
+            msIzin.setOptions(
+                IZIN_OPTIONS.map(o => ({
+                    ...o,
+                    count: ic.get(o.value) || 0
+                }))
+            );
             }
             function setFilter(key, values) {
                 const ms = { fungsi: msFungsi, kem: msKem, kel: msKel, izin: msIzin }[key];
