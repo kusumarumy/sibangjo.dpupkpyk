@@ -2492,19 +2492,22 @@
             const hlGroup = L.layerGroup().addTo(map);
             const selGroup = L.layerGroup().addTo(map);
             function styleFor(feature) {
-                const p = feature.properties || {};
-                const useIzin = F.izin.size > 0 || state.sym === 'izin';
-                const fill = useIzin
-                    ? colorIzin(izinCat(p.izin))
-                    : colorFungsi(fungsiOf(p));
-                return {
-                    color: fill,
-                    fillColor: fill,
-                    weight: 0.5,
-                    opacity: 1,
-                    fillOpacity: 0.85
-                };
-            }
+            const p = feature.properties || {};
+        
+            const useIzin = F.izin.size > 0 || state.sym === 'izin';
+        
+            const fill = useIzin
+                ? colorIzin(izinCat(p.izin))
+                : colorFungsi(fungsiOf(p));
+        
+            return {
+                color: fill,
+                fillColor: fill,
+                weight: 0.5,
+                opacity: 1,
+                fillOpacity: 0.85
+            };
+        }
             function findKel(x, y, kemName) {
             const targetKem = norm(kemName);
             for (const k of state.kelIndex) {
