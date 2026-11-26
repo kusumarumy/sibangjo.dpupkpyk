@@ -2612,7 +2612,7 @@
                 return (!F.fungsi.size || F.fungsi.has(r.fungsi)) &&
                     (!F.kem.size || F.kem.has(r.kem)) &&
                     (!F.kel.size || F.kel.has(r.kel)) &&
-                    (!F.izin.size || F.izin.has(izin));
+                    (!F.izin.size || F.izin.has('Tidak Ada Data'));
             }
             function applyFilters(opt = {}) {
                 const vis = [];
@@ -2748,13 +2748,11 @@
                 { value: 'Berizin', label: 'Berizin', color: '#1E9E4A' },
                 { value: 'Tidak Ada Data', label: 'Tidak Ada Data', color: '#9E9E9E' }
             ];
-            const ic = countBy(
-                recs.map(r => ({
-                    ...r,
-                    izin: izinCat(r.izin)
-                })),
-                'izin'
-            );
+            const ic = new Map([
+                ['Belum Berizin', 0],
+                ['Berizin', 0],
+                ['Tidak Ada Data', recs.length]
+            ]);
             msIzin = MultiSelect($('#msIzin'), {
                 allText: 'Semua Status',
                 onChange: s => {
