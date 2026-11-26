@@ -2612,14 +2612,16 @@
                 if (b.dataset.act === 'copy') { navigator.clipboard?.writeText(b.dataset.val).then(() => toast('Koordinat disalin: ' + b.dataset.val)); }
                 if (b.dataset.act === 'near') { const r = state.records[+b.dataset.rid]; if (r) focusRecord(r); }
             });
+            
             function match(r) {
                 const izin = izinCat(r.p.izin);
             
                 return (!F.fungsi.size || F.fungsi.has(r.fungsi)) &&
                     (!F.kem.size || F.kem.has(r.kem)) &&
                     (!F.kel.size || F.kel.has(r.kel)) &&
-                    (!F.izin.size || (!F.izin.size || F.izin.has(izin));
+                    (!F.izin.size || F.izin.has(izin));
             }
+
             function applyFilters(opt = {}) {
                 const vis = [];
                 for (const r of state.records) {
@@ -2763,6 +2765,7 @@
                 allText: 'Semua Status',
                 onChange: s => {
                     F.izin = s;
+                    restyleAll();
                     applyFilters();
                     console.log('Filter status izin:', [...s]);
                     console.log(
