@@ -2493,10 +2493,13 @@
             const selGroup = L.layerGroup().addTo(map);
             function styleFor(feature) {
                 const p = feature.properties || {};
-                const statusIzin = izinCat(p.izin);
+                const useIzin = F.izin.size > 0 || state.sym === 'izin';
+                const fill = useIzin
+                    ? colorIzin(izinCat(p.izin))
+                    : colorFungsi(fungsiOf(p));
                 return {
-                    color: colorIzin(statusIzin),
-                    fillColor: colorIzin(statusIzin),
+                    color: fill,
+                    fillColor: fill,
                     weight: 0.5,
                     opacity: 1,
                     fillOpacity: 0.85
@@ -2612,7 +2615,7 @@
                 return (!F.fungsi.size || F.fungsi.has(r.fungsi)) &&
                     (!F.kem.size || F.kem.has(r.kem)) &&
                     (!F.kel.size || F.kel.has(r.kel)) &&
-                    (!F.izin.size || F.izin.has('Tidak Ada Data'));
+                    (!F.izin.size || (!F.izin.size || F.izin.has(izin));
             }
             function applyFilters(opt = {}) {
                 const vis = [];
