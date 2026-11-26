@@ -2289,7 +2289,11 @@
                 'Fungsi Khusus': '#9b00ff'
             };
             const EXTRA_COLORS = ['#00a6a6', '#2e7d32', '#795548', '#1565c0', '#ef6c00', '#c2185b', '#607d8b'];
-            const IZIN_COLOR = { 'Berizin': '#1E9E4A', 'Belum Berizin': '#E53935', 'Tidak Ada Data': '#9E9E9E' };
+            const IZIN_COLOR = {
+                'Berizin': '#1E9E4A',
+                'Belum Berizin': '#E53935',
+                'Tidak Ada Data': '#9E9E9E'
+            };
             const UNMAPPED = 'Tidak Terpetakan';
             const $ = s => document.querySelector(s);
             const $$ = s => Array.from(document.querySelectorAll(s));
@@ -2322,12 +2326,28 @@
             function colorIzin(c) { return IZIN_COLOR[c] || '#263B53'; }
             function fungsiOf(p) { const v = p && p.fungsi != null ? String(p.fungsi).trim() : ''; return v || 'Tidak Terdefinisi'; }
             function izinCat(v) {
-                const s = String(v ?? '').trim().toLowerCase();
-                if (!s || s === 'null' || s === '-' || s === 'nan' || s === 'undefined') return 'Tidak Ada Data';
-                if (/^(tidak|belum|bukan|non|no\b|n$|false$|0$|tdk|blm)/.test(s)) return 'Belum Berizin';
-                if (/^(ya|iya|sudah|ada|berizin|memiliki|punya|y$|yes|true$|1$|sdh)/.test(s)) return 'Berizin';
-                return String(v).trim();
+            if (v === null || v === undefined) {
+                return 'Tidak Ada Data';
             }
+            const s = String(v).trim().toLowerCase();
+            if (
+                !s ||
+                ['-', '—', 'null', 'undefined', 'nan', 'n/a', 'na', '0'].includes(s)
+            ) {
+                return 'Tidak Ada Data';
+            }
+            if (
+                /^(tidak berizin|belum berizin|tidak memiliki izin|belum memiliki izin)$/.test(s)
+            ) {
+                return 'Belum Berizin';
+            }
+            if (
+                /^(berizin|memiliki izin|sudah berizin|ya|iya|yes|true|1)$/.test(s)
+            ) {
+                return 'Berizin';
+            }
+            return 'Tidak Ada Data';
+        }
             function izinBadge(raw) {
                 const c = izinCat(raw);
                 const cls = c === 'Berizin' ? 'b-ok' : c === 'Belum Berizin' ? 'b-no' : c === 'Tidak Ada Data' ? 'b-na' : 'b-ot';
@@ -2473,10 +2493,13 @@
             const selGroup = L.layerGroup().addTo(map);
             function styleFor(feature) {
                 const p = feature.properties || {};
-                const fill = state.sym === 'izin' ? colorIzin(izinCat(p.izin)) : colorFungsi(fungsiOf(p));
+                const statusIzin = izinCat(p.izin);
                 return {
-                    color: 'rgba(35,35,35,1)', weight: 0.5, opacity: 0.8,
-                    fill: true, fillColor: fill, fillOpacity: state.opacity
+                    color: colorIzin(statusIzin),
+                    fillColor: colorIzin(statusIzin),
+                    weight: 0.5,
+                    opacity: 1,
+                    fillOpacity: 0.85
                 };
             }
             function findKel(x, y, kemName) {
