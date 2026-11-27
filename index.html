@@ -2449,7 +2449,7 @@
                   <path d="M4 19 19 4" />
                   <path d="M5 5h14v14" />
                 </svg>
-                Karakteristik Luas Tapak Bangunan
+                Karakteristik Luas Tutupan Atap
               </div>
               <div class="chart-box">
                 <canvas id="chLuas"></canvas>
@@ -3044,7 +3044,7 @@
             <div class="pp-r"><span>Kemantren*</span><b>${esc(r.kem || "-")}</b></div>
             <div class="pp-r"><span>Kelurahan*</span><b>${esc(r.kel || UNMAPPED)}</b></div>
             <div class="pp-r"><span>Koordinat*</span><b>${r.c[0].toFixed(6)}, ${r.c[1].toFixed(6)}</b></div>
-            <div class="pp-r"><span>Est. Luas Tapak*</span><b>${fmt(r.area, 1)} m²</b></div>
+            <div class="pp-r"><span>Luas Tutupan Atap*</span><b>${fmt(r.area, 1)} m²</b></div>
         </div>
         <div class="pp-f">
             <button data-act="zoom" data-rid="${state.records.indexOf(r)}">🔍 Zoom</button>
@@ -3558,7 +3558,7 @@
             <div class="row"><span>Jumlah bangunan</span><b>${fmt(s.n)}</b></div>
             <div class="row"><span>Berizin</span><b>${fmt(ok)} (${fmt(pct(ok, s.n), 1)}%)</b></div>
             <div class="row"><span>Fungsi dominan</span><b>${topF ? esc(topF[0]) : "-"}</b></div>
-            <div class="row"><span>Est. luas tapak</span><b>${fmt(s.area / 10000, 2)} ha</b></div>
+            <div class="row"><span>Luas Tutupan Atas</span><b>${fmt(s.area / 10000, 2)} ha</b></div>
             <div class="acts"><button class="btn btn-or btn-sm" id="resApply">Terapkan sebagai filter</button>
               <button class="btn btn-ghost btn-sm" id="resClear">Hapus sorotan</button></div></div>`;
           $("#resApply").onclick = () => setFilter(filterKey, [filterVal]);
@@ -3950,7 +3950,7 @@
               }
               ins.push(["", distributionText]);
             }
-            // 3. KARAKTERISTIK LUAS TAPAK BANGUNAN
+            // 3. KARAKTERISTIK LUAS TUTUPAN ATAP BANGUNAN
             const areaRows = state.visible
               .map((r) => {
                 const value = Number((r.p || {}).ar_bgn_dg);
@@ -4054,7 +4054,7 @@
             const averagePBG = totalPBG / pbgData.length;
             const growthLast = growthRows[growthRows.length - 1];
             let pbgText =
-              `Perkembangan penerbitan PBG 2022–2026` +
+              `Perkembangan penerbitan PBG 2022–2026 ` +
               `tercatat sebanyak <b>${fmt(totalPBG)} penerbitan</b>, ` +
               `dari ${fmt(pbgFirst.jumlah)} penerbitan pada ${pbgFirst.tahun} ` +
               `menjadi <b>${fmt(pbgLast.jumlah)}</b> pada ${pbgLast.tahun}. ` +
@@ -4098,7 +4098,7 @@
             PBG_REKAP.tahunan.map((x) => x.jumlah),
             ["#94A3B8", "#64748B", "#475569", "#334155", "#24364B"],
           );
-          // 7. KARAKTERISTIK LUAS TAPAK BANGUNAN//
+          // 7. KARAKTERISTIK LUAS TUTUPAN ATAS BANGUNAN//
           const areaClass = {
             "< 100 m²": 0,
             "100–300 m²": 0,
